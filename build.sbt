@@ -52,7 +52,7 @@ lazy val noPublishSettings: Seq[Setting[_]] = Seq(
 
 lazy val baseSettings: Seq[Setting[_]] = Seq(
   // organization := laraOrganization,
-  organization := "io.github.WeneKouarfate",
+  organization := "io.github.wenekouarfate",
   homepage := Some(url("https://github.com/WeneKouarfate/stainless")),
   developers := List(Developer("WeneKouarfate", "Wène", "wene.kouarfate@epfl.ch", url("https://github.com/WeneKouarfate"))),
   licenses := Seq("Apache-2.0" -> url("https://www.apache.org/licenses/LICENSE-2.0.html")),
