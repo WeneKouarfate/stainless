@@ -101,8 +101,6 @@ lazy val commonSettings: Seq[Setting[_]] = artifactSettings ++ Seq(
     ExclusionRule("org.scala-lang", "scala3-library_3"),
     ExclusionRule("org.scala-lang", "scala3-compiler_3"),
     ExclusionRule("org.scala-lang", "scala-library"),
-    ExclusionRule("default", "cafebabe_2.12"),
-    ExclusionRule("default", "cafebabe"),
   ),
 
   // disable documentation packaging in universal:stage to speedup development
@@ -242,20 +240,7 @@ Global / concurrentRestrictions := Seq(
   Tags.limit(Tags.Test, nTestSuiteParallelism)
 )
 
-def ghProject(repo: String, version: String) = RootProject(uri(s"${repo}#${version}"))
-
 lazy val inox = RootProject(file("./inox"))
-
-val cafebabeRepo = "https://git:git@github.com/epfl-lara/cafebabe.git"
-val cafebabeVersion = "8656f80ed6612161263612e9c35d14467006e451"
-
-addCommandAlias(
-  "publishCafebabeLocal",
-  s"project {${cafebabeRepo}#${cafebabeVersion}}; publishLocal"
-)
-
-
-lazy val cafebabe = ghProject(cafebabeRepo, cafebabeVersion)
 
 // Allow integration test to use facilities from regular tests
 lazy val IntegrationTest = config("it") extend(Test)
@@ -267,10 +252,10 @@ lazy val `stainless-core` = (project in file("core"))
   .settings(name := "stainless-core")
   // .settings(commonSettings, publishMavenSettings)
   .settings(commonSettings)
+  .settings(libraryDependencies += "ch.epfl.lara" %% "cafebabe" % "1.3.0")
   //.settings(site.settings)
   .settings(noPublishSettings)
   .dependsOn(inox % "compile->compile;test->test")
-  .dependsOn(cafebabe % "compile->compile")
 
 lazy val `stainless-library` = (project in file("frontends") / "library")
   .disablePlugins(AssemblyPlugin)
